@@ -47,6 +47,39 @@
         <div id="chart-container" style="min-height: 550px;"></div>
     </div>
 </div>
+<div class="card shadow-sm border-0 mt-4">
+    <div class="card-body p-3 p-md-4">
+        <h2 class="h5 mb-3">Daily Prices</h2>
+        <div class="table-responsive" style="max-height: 500px;">
+            <table class="table table-striped table-hover table-sm mb-0">
+                <thead class="table-dark sticky-top">
+                    <tr>
+                        <th>Date</th>
+                        <th>Open</th>
+                        <th>High</th>
+                        <th>Low</th>
+                        <th>Close</th>
+                        <th>Adjusted Close</th>
+                        <th>Volume</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for row in data %}
+                    <tr>
+                        <td>{{ row["timestamp"] }}</td>
+                        <td>{{ "$%.2f"|format(row["open"]) }}</td>
+                        <td>{{ "$%.2f"|format(row["high"]) }}</td>
+                        <td>{{ "$%.2f"|format(row["low"]) }}</td>
+                        <td>{{ "$%.2f"|format(row["close"]) }}</td>
+                        <td>{{ "$%.2f"|format(row["adjusted_close"]) }}</td>
+                        <td>{{ "{:,}".format(row["volume"]) }}</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
 
 <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
 <script type="text/javascript">
