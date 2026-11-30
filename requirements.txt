@@ -15,3 +15,5 @@ python-dotenv
 
 # web app:
 flask
+
+gunicorn
